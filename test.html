@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabores y Raíces del Pacífico | Pedir Ahora</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap");
+
+      :root {
+        --primary-color: #ff5e00; /* Naranja muy vibrante */
+        --whatsapp-color: #25d366;
+        --secondary-color: #00695c; /* Verde esmeralda selva */
+        --accent-color: #ffc107; /* Amarillo cálido/oro */
+        --tertiary-color: #d81b60; /* Fucsia floral tropical */
+        --bg-light: #fffdf7;
+        --text-dark: #1a1a1a;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background-color: var(--bg-light);
+        color: var(--text-dark);
+        overflow-x: hidden;
+        background-image:
+          radial-gradient(#ffc107 0.5px, transparent 0.5px), radial-gradient(#ffc107 0.5px, #fffdf7 0.5px);
+        background-size: 20px 20px;
+        background-position:
+          0 0,
+          10px 10px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Playfair Display", serif;
+      }
+
+      /* --- Animaciones CSS Dinámicas --- */
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      @keyframes pulse-avatar {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7);
+        }
+        50% {
+          transform: scale(1.05);
+          box-shadow: 0 0 0 15px rgba(255, 193, 7, 0);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(255, 193, 7, 0);
+        }
+      }
+
+      @keyframes swing {
+        20% {
+          transform: rotate3d(0, 0, 1, 15deg);
+        }
+        40% {
+          transform: rotate3d(0, 0, 1, -10deg);
+        }
+        60% {
+          transform: rotate3d(0, 0, 1, 5deg);
+        }
+        80% {
+          transform: rotate3d(0, 0, 1, -5deg);
+        }
+        100% {
+          transform: rotate3d(0, 0, 1, 0deg);
+        }
+      }
+
+      /* --- Botones --- */
+      .btn-whatsapp {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: linear-gradient(45deg, #25d366, #128c7e);
+        color: white;
+        padding: 18px 40px;
+        font-size: 1.2rem;
+        font-weight: 800;
+        text-decoration: none;
+        border-radius: 50px;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        border: 2px solid transparent;
+        cursor: pointer;
+      }
+
+      .btn-whatsapp:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 15px 30px rgba(37, 211, 102, 0.6);
+        border-color: white;
+      }
+
+      .floating-ws {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background-color: var(--whatsapp-color);
+        color: white;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 38px;
+        z-index: 1000;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        animation: pulse-avatar 2s infinite;
+      }
+
+      /* --- Hero --- */
+      .hero {
+        height: 100vh;
+        /* IMAGEN ACTUALIZADA A COMIDA DEL PACÍFICO / MARISCOS */
+        background:
+          linear-gradient(rgba(0, 105, 92, 0.7), rgba(255, 94, 0, 0.5)),
+          url("https://images.unsplash.com/photo-1626200419199-391ae4be7a41?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80")
+            center/cover;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        padding: 20px;
+      }
+
+      .hero h1 {
+        font-size: 4.5rem;
+        margin-bottom: 20px;
+        text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.7);
+        color: #fff;
+      }
+
+      .hero p {
+        font-size: 1.6rem;
+        max-width: 800px;
+        margin-bottom: 40px;
+        font-weight: 600;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+        color: var(--accent-color);
+      }
+
+      /* --- Sección de Menú Colorida --- */
+      .products {
+        padding: 80px 10%;
+        background-color: var(--bg-light);
+        text-align: center;
+      }
+      .products-title {
+        font-size: 3rem;
+        color: var(--secondary-color);
+        margin-bottom: 50px;
+      }
+
+      .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 40px;
+      }
+
+      .card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 8px solid var(--primary-color);
+      }
+
+      .card:nth-child(2) {
+        border-bottom-color: var(--secondary-color);
+      }
+      .card:nth-child(3) {
+        border-bottom-color: var(--tertiary-color);
+      }
+      .card:nth-child(4) {
+        border-bottom-color: var(--accent-color);
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+      }
+
+      /* Imagen Animada del Menú */
+      .card-img-wrapper {
+        width: 150px;
+        height: 150px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        padding: 5px;
+        background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+        animation: float 4s ease-in-out infinite;
+      }
+
+      .card-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid white;
+      }
+
+      .card h3 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        color: var(--text-dark);
+      }
+      .card p {
+        font-size: 1rem;
+        color: #555;
+      }
+
+      /* --- Cómo Pedir --- */
+      .steps {
+        padding: 80px 10%;
+        text-align: center;
+        background: var(--secondary-color);
+        color: white;
+      }
+      .steps h2 {
+        font-size: 2.8rem;
+        margin-bottom: 50px;
+        color: var(--accent-color);
+      }
+
+      .steps-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+      }
+      .step-number {
+        background: var(--primary-color);
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: 800;
+        font-size: 1.8rem;
+        margin: 0 auto 20px;
+        box-shadow: 0 5px 15px rgba(255, 94, 0, 0.5);
+        animation: float 3s ease-in-out infinite alternate;
+      }
+
+      /* --- Testimonios Coloridos y Animados --- */
+      .testimonials {
+        padding: 100px 10%;
+        background-color: var(--bg-light);
+        text-align: center;
+      }
+      .testimonials h2 {
+        margin-bottom: 60px;
+        font-size: 3rem;
+        color: var(--primary-color);
+      }
+
+      .test-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+      }
+
+      .test-card {
+        background: white;
+        padding: 40px 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        position: relative;
+        margin-top: 50px; /* Espacio para el avatar flotante */
+        border-top: 5px solid var(--tertiary-color);
+      }
+
+      /* Avatar Animado del Testimonio */
+      .test-avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        position: absolute;
+        top: -50px;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 5px solid white;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        animation: pulse-avatar 3s infinite;
+      }
+
+      .test-card i {
+        color: var(--accent-color);
+        font-size: 2rem;
+        margin-top: 30px;
+        margin-bottom: 15px;
+        display: block;
+      }
+      .test-card p {
+        font-style: italic;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+        color: #444;
+      }
+      .test-card span {
+        font-weight: 800;
+        font-size: 1.2rem;
+        color: var(--secondary-color);
+      }
+
+      /* --- Footer --- */
+      footer {
+        background: #111;
+        color: #fff;
+        padding: 80px 10% 40px;
+        text-align: center;
+        border-top: 10px solid var(--primary-color);
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        text-align: left;
+        margin-bottom: 50px;
+      }
+      .footer-info h3 {
+        color: var(--accent-color);
+        margin-bottom: 20px;
+        font-size: 1.5rem;
+      }
+      .social-links a {
+        display: inline-block;
+        color: white;
+        background: #333;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 45px;
+        font-size: 1.2rem;
+        margin-right: 15px;
+        transition: all 0.3s;
+      }
+      .social-links a:hover {
+        background: var(--primary-color);
+        transform: scale(1.1);
+        animation: swing 1s;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.8rem;
+        }
+        .hero p {
+          font-size: 1.2rem;
+        }
+        .btn-whatsapp {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="https://wa.me/TUNUMERO" class="floating-ws" target="_blank">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <section class="hero">
+      <div data-aos="fade-up">
+        <h1>Sabor, Color y Raíces</h1>
+        <p>
+          La alegría y la sazón de nuestras Sabedoras Afrocolombianas directamente a tu mesa. ¡Siente el ritmo del
+          Pacífico!
+        </p>
+        <a href="https://wa.me/TUNUMERO" class="btn-whatsapp">
+          <i class="fab fa-whatsapp"></i> Pide ahora por WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <section class="products">
+      <h2 class="products-title" data-aos="fade-down">Nuestra Oferta Gastronómica y Cultural</h2>
+      <div class="grid-container">
+        <div class="card" data-aos="zoom-in" data-aos-delay="100">
+          <div class="card-img-wrapper">
+            <img
+              src="https://images.unsplash.com/photo-1581299894007-aaa5029736c4?auto=format&fit=crop&w=300&q=80"
+              alt="Chef Afrocolombiana"
+              class="card-img"
+            />
+          </div>
+          <h3>Platos Típicos</h3>
+          <p>
+            <strong>Encocados y Tapados:</strong> La magia del coco, el plátano, la piangua y los camarones frescos,
+            preparados por las manos de nuestras guardianas de la sazón.
+          </p>
+        </div>
+
+        <div class="card" data-aos="zoom-in" data-aos-delay="200">
+          <div class="card-img-wrapper" style="animation-delay: 0.5s">
+            <img
+              src="https://images.unsplash.com/photo-1622240506921-042a4e71c172?auto=format&fit=crop&w=300&q=80"
+              alt="Bebidas del Pacífico"
+              class="card-img"
+            />
+          </div>
+          <h3>Bebidas Tradicionales</h3>
+          <p>
+            <strong>Viche, Arrechón y Tumba Catre:</strong> Destilados llenos de misticismo y jugos de frutas exóticas
+            para encender el espíritu.
+          </p>
+        </div>
+
+        <div class="card" data-aos="zoom-in" data-aos-delay="300">
+          <div class="card-img-wrapper" style="animation-delay: 1s">
+            <img
+              src="https://images.unsplash.com/photo-1516280440502-690240d9d0cb?auto=format&fit=crop&w=300&q=80"
+              alt="Música Afro"
+              class="card-img"
+            />
+          </div>
+          <h3>Cultura Viva</h3>
+          <p>
+            <strong>Talleres y Música:</strong> Aprende en nuestros fogones y déjate llevar por el repique vibrante de
+            la marimba, los cununos y los bombos.
+          </p>
+        </div>
+
+        <div class="card" data-aos="zoom-in" data-aos-delay="400">
+          <div class="card-img-wrapper" style="animation-delay: 1.5s">
+            <img
+              src="https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&fit=crop&w=300&q=80"
+              alt="Mercado local"
+              class="card-img"
+            />
+          </div>
+          <h3>Mercado Pacífico</h3>
+          <p>
+            <strong>Salsas, Especias y Artesanías:</strong> Lleva un pedacito del litoral a casa. Apoya a nuestras
+            marcas aliadas y preserva nuestra herencia.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps">
+      <h2 data-aos="fade-down">Tu banquete del Pacífico en 3 pasos</h2>
+      <div class="steps-container">
+        <div class="step-item" data-aos="fade-up" data-aos-delay="100">
+          <div class="step-number">1</div>
+          <h3>Elige tu plato</h3>
+          <p>Antójate de nuestro menú lleno de color y sabor.</p>
+        </div>
+        <div class="step-item" data-aos="fade-up" data-aos-delay="200">
+          <div class="step-number">2</div>
+          <h3>Pide por WhatsApp</h3>
+          <p>Háblanos directo; te atendemos con la alegría de nuestra tierra.</p>
+        </div>
+        <div class="step-item" data-aos="fade-up" data-aos-delay="300">
+          <div class="step-number">3</div>
+          <h3>Disfruta en casa</h3>
+          <p>Recibe tu pedido fresco, caliente y con toda la tradición.</p>
+        </div>
+      </div>
+      <div style="margin-top: 60px" data-aos="zoom-in">
+        <a
+          href="https://wa.me/TUNUMERO"
+          class="btn-whatsapp"
+          style="background: white; color: var(--secondary-color); border-color: white"
+        >
+          <i class="fab fa-whatsapp" style="color: var(--whatsapp-color)"></i> ¡Quiero mi pedido ya!
+        </a>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <h2 data-aos="fade-up">Lo que dicen nuestros comensales</h2>
+      <div class="test-grid">
+        <div class="test-card" data-aos="fade-up" data-aos-delay="100">
+          <img
+            src="https://images.unsplash.com/photo-1531384441138-2736e62e0919?auto=format&fit=crop&w=150&q=80"
+            alt="Cliente Feliz"
+            class="test-avatar"
+            style="border-color: var(--primary-color)"
+          />
+          <i class="fas fa-quote-left"></i>
+          <p>
+            "El encocado de piangua me transportó directamente a Guapi. La sazón de las sabedoras no tiene comparación.
+            ¡Exquisito!"
+          </p>
+          <span>- Carlos Rodríguez</span>
+        </div>
+
+        <div class="test-card" data-aos="fade-up" data-aos-delay="200">
+          <img
+            src="https://images.unsplash.com/photo-1531123897727-8f129e1bfcc9?auto=format&fit=crop&w=150&q=80"
+            alt="Clienta Feliz"
+            class="test-avatar"
+            style="border-color: var(--secondary-color); animation-delay: 1s"
+          />
+          <i class="fas fa-quote-left"></i>
+          <p>
+            "Fui al taller de cocina participativa y la energía es increíble. Te enseñan con amor y el resultado es
+            delicioso."
+          </p>
+          <span>- Marina Estupiñán</span>
+        </div>
+
+        <div class="test-card" data-aos="fade-up" data-aos-delay="300">
+          <img
+            src="https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?auto=format&fit=crop&w=150&q=80"
+            alt="Cliente Feliz"
+            class="test-avatar"
+            style="border-color: var(--accent-color); animation-delay: 2s"
+          />
+          <i class="fas fa-quote-left"></i>
+          <p>
+            "Pedir por WhatsApp fue súper rápido. El viche artesanal que venden es el mejor de la ciudad, purita
+            cultura."
+          </p>
+          <span>- Juan Pablo Solís</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-info">
+          <h3>Sabores y Raíces</h3>
+          <p>
+            Preservando la herencia culinaria y cultural afrocolombiana a través de experiencias llenas de amor y sazón.
+          </p>
+        </div>
+        <div class="footer-info">
+          <h3>Contáctanos</h3>
+          <p><i class="fas fa-phone" style="color: var(--accent-color)"></i> +57 300 000 0000</p>
+          <p>
+            <i class="fas fa-map-marker-alt" style="color: var(--accent-color)"></i> Calle de la Tradición #12-34,
+            Popayán
+          </p>
+          <p><i class="fas fa-envelope" style="color: var(--accent-color)"></i> hola@saborespacifico.com</p>
+        </div>
+        <div class="footer-info">
+          <h3>Nuestra Comunidad</h3>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copy" style="border-top: 1px solid #333; padding-top: 20px; font-size: 0.9rem">
+        &copy; 2026 Sabores y Raíces del Pacífico - Orgullo Afrocolombiano.
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 1000,
+        once: true,
+      });
+    </script>
+  </body>
+</html>
